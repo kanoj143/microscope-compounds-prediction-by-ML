@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microscopic Chemical Compound Classifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Compound Classifier AI</h1>
+            <p>Upload a microscopic image to predict the chemical compound.</p>
+        </header>
+        <button id="openLocalhostBtn" class="open-btn">Open Localhost</button>
+
+        <div class="upload-section">
+            <div class="file-upload-wrapper">
+                <input type="file" id="imageInput" accept="image/*" class="file-input">
+                <div class="upload-area" id="uploadArea">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="upload-icon">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p id="fileName">Select an image or drag & drop</p>
+                    <span class="file-formats">JPEG, PNG, JPG</span>
+                </div>
+            </div>
+
+            <!-- Preview box for selected image -->
+            <div class="image-preview-container" id="previewContainer" style="display: none;">
+                <img id="imagePreview" src="" alt="Image Preview">
+            </div>
+
+            <button id="predictBtn" class="predict-btn" disabled>
+                <span>Initialize Prediction</span>
+                <div class="loader" id="btnLoader"></div>
+            </button>
+        </div>
+
+        <div class="output-section">
+            <div class="terminal-header">
+                <div class="dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-title">system-output</div>
+            </div>
+            <div class="terminal-body" id="terminalOutput">
+                <div class="placeholder-text">Awaiting input...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
